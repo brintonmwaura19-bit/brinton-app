@@ -5,66 +5,375 @@
 
 body {
   margin: 0;
-  background: #10101a;
-  color: white;
+  background: #0f0f0f;
+  color: #fff;
   font-family: Arial, sans-serif;
+  padding-bottom: 110px;
 }
 
-header {
-  background: #19192b;
-  padding: 25px;
-  text-align: center;
-}
-
-header h1 {
-  color: #a78bfa;
-}
-
-main {
-  max-width: 700px;
-  margin: auto;
-  padding: 20px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 10px;
-  background: #24243a;
-  color: white;
-}
-
-.song {
-  background: #202035;
-  padding: 15px;
-  margin: 10px 0;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.song:hover {
-  background: #38305c;
-}
-
-.player {
-  background: #24243a;
-  padding: 20px;
-  margin-top: 25px;
-  border-radius: 15px;
-  text-align: center;
-}
-
-audio {
-  width: 100%;
-  margin: 15px 0;
+button, input {
+  font: inherit;
 }
 
 button {
-  background: #8b5cf6;
-  color: white;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 8px;
   cursor: pointer;
+}
+
+.topbar {
+  height: 75px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: #171717;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff4545;
+}
+
+.topbar input[type="search"] {
+  flex: 1;
+  max-width: 550px;
+  padding: 14px 20px;
+  background: #292929;
+  border: 1px solid #393939;
+  border-radius: 30px;
+  color: white;
+  outline: none;
+}
+
+.upload, #addButton {
+  background: #ff3535;
+  color: white;
+  border: 0;
+  border-radius: 25px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 185px);
+}
+
+.sidebar {
+  width: 220px;
+  padding: 25px 16px;
+  background: #141414;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  font-size: 11px;
+  color: #888;
+  margin: 20px 12px;
+}
+
+.nav {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 14px;
+  margin-bottom: 5px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #ccc;
+}
+
+.nav:hover, .nav.active {
+  background: #303030;
+  color: white;
+}
+
+.muted {
+  color: #888;
+  font-size: 13px;
+  padding: 10px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+.welcome {
+  background: linear-gradient(120deg, #552020, #241515 65%, #171717);
+  border-radius: 18px;
+  padding: 45px;
+  min-height: 240px;
+}
+
+.welcome > p:first-child {
+  color: #ff8585;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.welcome h1 {
+  font-size: clamp(28px, 4vw, 45px);
+  margin: 15px 0;
+}
+
+.welcome button {
+  margin-top: 12px;
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 25px;
+  background: #303030;
+  color: white;
+}
+
+.chip.selected {
+  background: white;
+  color: black;
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.song-card {
+  background: #1c1c1c;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.song-card:hover {
+  background: #303030;
+}
+
+.song-cover {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #782e39, #27213c);
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 55px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.song-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.song-card strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.song-card p {
+  color: #999;
+  font-size: 13px;
+}
+
+.song-card .like {
+  background: transparent;
+  color: #ff6666;
+  border: 0;
+  font-size: 20px;
+}
+
+.empty {
+  color: #aaa;
+  text-align: center;
+  padding: 45px 10px;
+  grid-column: 1 / -1;
+}
+
+.empty div {
+  font-size: 50px;
+  color: #ff4545;
+}
+
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 95px;
+  background: #202020;
+  border-top: 1px solid #383838;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 25px;
+  z-index: 10;
+}
+
+.track-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 25%;
+  min-width: 0;
+}
+
+.track-info strong {
+  overflow-wrap: anywhere;
+}
+
+.track-info p {
+  color: #999;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.cover {
+  width: 48px;
+  height: 48px;
+  border-radius: 7px;
+  background: #51252b;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.controls {
+  width: 45%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.buttons button {
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 17px;
+}
+
+.buttons .play-button {
+  background: white;
+  color: black;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+}
+
+.progress {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 8px;
+}
+
+.progress input {
+  flex: 1;
+  accent-color: #ff4545;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume input {
+  width: 90px;
+  accent-color: #ff4545;
+}
+
+@media(max-width: 650px) {
+  .topbar {
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .upload {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .sidebar {
+    width: 65px;
+    padding: 15px 5px;
+  }
+
+  .sidebar h3, .sidebar p {
+    display: none;
+  }
+
+  .nav {
+    text-align: center;
+    font-size: 0;
+    padding: 14px 3px;
+  }
+
+  .nav:first-of-type::first-letter {
+    font-size: 18px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .welcome {
+    padding: 25px;
+  }
+
+  .song-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .player {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .track-info {
+    width: 35%;
+    font-size: 11px;
+  }
+
+  .controls {
+    width: 65%;
+  }
+
+  .buttons {
+    gap: 7px;
+  }
+
+  .volume {
+    display: none;
+  }
 }
