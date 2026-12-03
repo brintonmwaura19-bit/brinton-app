@@ -1,0 +1,55 @@
+
+const songs = [
+  {
+    title: "My First Song",
+    artist: "Brinton",
+    url: "music/song1.mp3"
+  },
+  {
+    title: "My Second Song",
+    artist: "Brinton",
+    url: "music/song2.mp3"
+  }
+];
+
+let currentSong = 0;
+
+const audio = document.getElementById("audio");
+const title = document.getElementById("song-title");
+const list = document.getElementById("song-list");
+
+function loadSong(index) {
+  currentSong = index;
+  audio.src = songs[index].url;
+  title.textContent = songs[index].title;
+  audio.play();
+}
+
+function displaySongs(filter = "") {
+  list.innerHTML = "";
+
+  songs.forEach((song, index) => {
+    if (!song.title.toLowerCase().includes(filter.toLowerCase())) return;
+
+    const item = document.createElement("div");
+    item.className = "song";
+    item.textContent = song.title + " - " + song.artist;
+    item.onclick = () => loadSong(index);
+
+    list.appendChild(item);
+  });
+}
+
+document.getElementById("next").onclick = () => {
+  loadSong((currentSong + 1) % songs.length);
+};
+
+document.getElementById("prev").onclick = () => {
+  loadSong((currentSong - 1 + songs.length) % songs.length);
+};
+
+document.getElementById("search").oninput = (e) => {
+  displaySongs(e.target.value);
+};
+
+displaySongs();
