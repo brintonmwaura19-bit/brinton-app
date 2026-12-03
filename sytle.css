@@ -1,0 +1,70 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10101a;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #19192b;
+  padding: 25px;
+  text-align: center;
+}
+
+header h1 {
+  color: #a78bfa;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #24243a;
+  color: white;
+}
+
+.song {
+  background: #202035;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.song:hover {
+  background: #38305c;
+}
+
+.player {
+  background: #24243a;
+  padding: 20px;
+  margin-top: 25px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+audio {
+  width: 100%;
+  margin: 15px 0;
+}
+
+button {
+  background: #8b5cf6;
+  color: white;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
